@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Amazon-like Product List (sample)</title>
+  <style>
+    :root{
+      --card-bg:#fff;
+      --page-bg:#f3f4f6;
+      --accent:#ff9900;
+      --muted:#6b7280;
+      --shadow: 0 6px 18px rgba(0,0,0,0.08);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body{
+      margin:0;
+      background:var(--page-bg);
+      color:#111827;
+      padding:28px;
+    }
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    header h1{
+      font-size:20px;
+      margin:0;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+      gap:18px;
+    }
+    .card{
+      background:var(--card-bg);
+      border-radius:10px;
+      padding:12px;
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      transition:transform .12s ease, box-shadow .12s ease;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+    .thumb{
+      width:100%;
+      height:170px;
+      border-radius:8px;
+      background:#fff center/cover no-repeat;
+      display:block;
+      overflow:hidden;
+    }
+    .title{
+      font-size:14px;
+      line-height:1.3;
+      height:44px;
+      overflow:hidden;
+    }
+    .price-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-top:auto;
+    }
+    .price{
+      font-weight:700;
+      color:var(--accent);
+      font-size:16px;
+    }
+    .old-price{
+      font-size:12px;
+      color:var(--muted);
+      text-decoration:line-through;
+    }
+    .meta{
+      font-size:12px;
+      color:var(--muted);
+    }
+    .btn{
+      display:inline-block;
+      padding:8px 10px;
+      border-radius:8px;
+      background:#111827;
+      color:#fff;
+      text-decoration:none;
+      font-size:13px;
+    }
+
+    /* responsive tweaks */
+    @media (max-width:520px){
+      .thumb{ height:140px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Amazon — Sample Product Listing</h1>
+      <div class="meta">Showing <strong id="count">8</strong> sample items</div>
+    </header>
+
+    <div class="grid" id="productGrid">
+      <!-- Product cards will be injected here -->
+    </div>
+
+    <footer style="margin-top:18px; font-size:13px; color:var(--muted);">
+      This is a static example. To show real Amazon listings you need Amazon Product Advertising API or server-side scraping (see notes below).
+    </footer>
+  </div>
+
+  <script>
+    // Sample product data (replace with real data)
+    const products = [
+      {
+        title: "Echo Dot (4th Gen) | Smart speaker with Alexa",
+        price: "₹3,499.00",
+        oldPrice: "₹4,499.00",
+        img: "https://m.media-amazon.com/images/I/61Gob-M3snL._AC_UY218_.jpg",
+        url: "https://www.amazon.in/dp/B07FZ8S74R"
+      },
+      {
+        title: "OnePlus Nord CE 3 Lite 5G (Blue Tide)",
+        price: "₹22,999.00",
+        oldPrice: "₹24,999.00",
+        img: "https://m.media-amazon.com/images/I/61Zx4xvQxVL._AC_UY218_.jpg",
+        url: "https://www.amazon.in/dp/B0XXXXXXX"
+      },
+      {
+        title: "Apple AirPods Pro (2nd generation)",
+        price: "₹19,900.00",
+        oldPrice: "₹24,900.00",
+        img: "https://m.media-amazon.com/images/I/71zny7BTRlL._AC_UY218_.jpg",
+        url: "https://www.amazon.in/dp/B0BXXXXXX"
+      },
+      {
+        title: "Samsung 55\" Crystal 4K Pro Smart TV",
+        price: "₹39,990.00",
+        oldPrice: "₹55,990.00",
+        img: "https://m.media-amazon.com/images/I/81Zk1m-XXXX._AC_UY218_.jpg",
+        url: "https://www.amazon.in/dp/B0YYYYYYY"
+      },
+      {
+        title: "ASUS TUF Gaming Laptop (15.6\")",
+        price: "₹59,990.00",
+        oldPrice: "₹75,990.00",
+        img: "https://m.media-amazon.com/images/I/71abcXYZ._AC_UY218_.jpg",
+        url: "https://www.amazon.in/dp/B0ZZZZZZZ"
+      },
+      {
+        title: "Boat Rockerz 255 Pro+ Bluetooth Headphones",
+        price: "₹999.00",
+        oldPrice: "₹1,999.00",
+        img: "https://m.media-amazon.com/images/I/61cZ7YXXXX._AC_UY218_.jpg",
+        url: "https://www.amazon.in/dp/B0AAAAAAA"
+      },
+      {
+        title: "WD 1TB External Portable Hard Drive",
+        price: "₹3,299.00",
+        oldPrice: "₹4,499.00",
+        img: "https://m.media-amazon.com/images/I/61kFqkXXXX._AC_UY218_.jpg",
+        url: "https://www.amazon.in/dp/B0BBBBBBB"
+      },
+      {
+        title: "Fitbit Inspire 3 Health & Fitness Tracker",
+        price: "₹7,999.00",
+        oldPrice: "₹9,999.00",
+        img: "https://m.media-amazon.com/images/I/41FitbitImage._AC_UY218_.jpg",
+        url: "https://www.amazon.in/dp/B0CCCCC"
+      }
+    ];
+
+    const grid = document.getElementById('productGrid');
+    const count = document.getElementById('count');
+
+    function renderProducts(list){
+      grid.innerHTML = '';
+      list.forEach(p=>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <a class="thumb" href="${p.url}" target="_blank" rel="noopener" style="background-image:url('${p.img}');"></a>
+          <div class="title"><a href="${p.url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">${p.title}</a></div>
+          <div class="meta">Free Delivery • In stock</div>
+          <div class="price-row">
+            <div>
+              <div class="price">${p.price}</div>
+              ${p.oldPrice ? `<div class="old-price">${p.oldPrice}</div>` : ''}
+            </div>
+            <a class="btn" href="${p.url}" target="_blank" rel="noopener">View</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      count.textContent = list.length;
+    }
+
+    renderProducts(products);
+
+    // If you want to load product data from an external JSON file:
+    // fetch('products.json').then(r=>r.json()).then(data=>renderProducts(data));
+  </script>
+</body>
+</html>

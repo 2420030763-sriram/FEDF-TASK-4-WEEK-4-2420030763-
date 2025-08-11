@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Product Store</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #add8e6;
+    }
+    /* Header Section */
+    .header {
+        background-color: #cce7f0;
+        padding: 10px;
+        text-align: center;
+        border: 1px solid black;
+    }
+    .header img {
+        height: 50px;
+        vertical-align: middle;
+    }
+    .header h1 {
+        display: inline-block;
+        margin-left: 10px;
+        font-size: 20px;
+    }
+    /* Navigation */
+    .nav {
+        margin-top: 10px;
+    }
+    .nav a {
+        margin: 0 20px;
+        color: blue;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    /* Product Menu */
+    .product-menu {
+        background-color: #333;
+        overflow: hidden;
+        padding: 10px;
+        color: white;
+        font-weight: bold;
+    }
+    .product-menu a {
+        color: white;
+        padding: 8px 16px;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .product-menu a:hover {
+        background-color: #111;
+    }
+    /* Left Content */
+    .sidebar {
+        background-color: white;
+        width: 25%;
+        float: left;
+        padding: 10px;
+        height: 500px;
+        overflow-y: scroll;
+    }
+    .sidebar img {
+        width: 100%;
+        border-radius: 5px;
+    }
+    .product {
+        background-color: #e6f7ff;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/2/2b/KL_University_logo.svg/2560px-KL_University_logo.svg.png" alt="KLH Logo">
+    <h1>Welcome to online product store</h1>
+    <div class="nav">
+        <a href="#">Home</a>
+        <a href="#">Registration</a>
+        <a href="#">Login</a>
+        <a href="#">Contact</a>
+    </div>
+</div>
+
+<!-- Product Menu -->
+<div class="product-menu">
+    <a href="#">Laptops</a>
+    <a href="#">Mobiles</a>
+    <a href="#">WiFi Routers</a>
+    <a href="#">Pendrives</a>
+</div>
+
+<!-- Sidebar with Products -->
+<div class="sidebar">
+    <h3>List of Products</h3>
+    <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16touch-space-select-202110?wid=1808&hei=1684&fmt=jpeg&qlt=90&.v=1632788574000" alt="Laptop">
+    
+    <div class="product">
+        <h4>Laptops</h4>
+        <p>Explore the latest and top-performing laptops in India.</p>
+    </div>
+    <div class="product">
+        <h4>Mobiles</h4>
+        <p>Check out the best mobile phones available in the Indian market.</p>
+    </div>
+</div>
+
+</body>
+</html>
